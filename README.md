@@ -54,6 +54,12 @@ The global `pre-push` hook is designed to:
 - scaffold `.airlock` on first push if missing
 - abort that push once so the generated files can be reviewed and committed
 
+Windows note:
+
+- on this machine, Git for Windows' bundled `sh` is currently failing before hook logic runs
+- the bootstrap script itself works, but the global hook cannot be relied on until that shell issue is fixed
+- if that happens, run the bootstrap manually with `scripts/bootstrap-airlock.ps1`
+
 ## Suggested Import Pattern
 
 Copy the skill directories into your Codex skill home and adapt the automation template to your repo path:
