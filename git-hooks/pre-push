@@ -1,0 +1,32 @@
+#!/bin/sh
+
+BOOTSTRAP_SCRIPT="C:/Users/gaura/.codex/scripts/bootstrap-airlock.ps1"
+
+if [ ! -f "$BOOTSTRAP_SCRIPT" ]; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$REPO_ROOT" ]; then
+  exit 0
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+  POWERSHELL_BIN="pwsh"
+elif command -v powershell.exe >/dev/null 2>&1; then
+  POWERSHELL_BIN="powershell.exe"
+elif command -v powershell >/dev/null 2>&1; then
+  POWERSHELL_BIN="powershell"
+else
+  exit 0
+fi
+
+"$POWERSHELL_BIN" -NoProfile -ExecutionPolicy Bypass -File "$BOOTSTRAP_SCRIPT" -RepoRoot "$REPO_ROOT" -OnPush
+STATUS=$?
+
+if [ "$STATUS" -eq 2 ]; then
+  echo "[airlock-bootstrap] Review and commit the new .airlock files, then push again." >&2
+  exit 1
+fi
+
+exit 0

@@ -1,0 +1,8 @@
+interface:
+  display_name: "AutoResearch Playbook"
+  short_description: "Route repos into the right autoresearch loop"
+  brand_color: "#0F766E"
+  default_prompt: "Use $autoresearch-playbook to inspect this repo and choose the right autoresearch variant."
+
+policy:
+  allow_implicit_invocation: true

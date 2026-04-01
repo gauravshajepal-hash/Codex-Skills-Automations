@@ -1,0 +1,8 @@
+interface:
+  display_name: "Same-Model Council"
+  short_description: "Debate problems with same-model subagents"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $same-model-council to analyze this repo and synthesize a council plan."
+
+policy:
+  allow_implicit_invocation: true
