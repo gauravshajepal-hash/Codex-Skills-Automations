@@ -1,0 +1,9 @@
+interface:
+  display_name: "Slop Killer"
+  short_description: "Run an Airlock-style production gate and push when safe"
+  brand_color: "#B91C1C"
+  default_prompt: "Use $slop-killer to productionize this repo, kill obvious slop, validate it, and push if safe."
+
+policy:
+  allow_implicit_invocation: true
+

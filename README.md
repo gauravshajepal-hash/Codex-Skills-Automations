@@ -4,6 +4,7 @@ Reusable Codex assets for:
 
 - generalized research-council workflows
 - autoresearch handoff patterns
+- Airlock-style production gates with `desloppify`
 - production-readiness and regression automations
 - repo-level Airlock bootstrap files
 
@@ -13,6 +14,8 @@ Reusable Codex assets for:
   Generalized same-model council with default handoff into `evidence-to-model` autoresearch.
 - [skills/autoresearch-playbook](D:/Codex-Skills-Automations/skills/autoresearch-playbook)
   Codex-native autoresearch variants and execution rules.
+- [skills/slop-killer](D:/Codex-Skills-Automations/skills/slop-killer)
+  Windows-safe Airlock-style production gate with automatic `desloppify` provisioning, grounded bug/perf hardening, and safe auto-push rules.
 - [automations/production-gate](D:/Codex-Skills-Automations/automations/production-gate)
   Template automation for production hardening, likely bugs, and performance regressions.
 - [templates/airlock-template](D:/Codex-Skills-Automations/templates/airlock-template)
@@ -31,6 +34,17 @@ The intended default is:
 3. `evidence-to-model-loop`
 
 `deep-researcher` is optional offline support rather than the default path.
+
+## Production Gate Architecture
+
+For code-quality and pre-push hardening on Windows, the intended path is:
+
+1. `slop-killer`
+2. `desloppify`
+3. targeted validation
+4. safe commit and push
+
+`slop-killer` provisions `desloppify` into an isolated tool environment so the repo's own Python version does not need to satisfy the tool's runtime requirement.
 
 ## Airlock Bootstrap
 
@@ -66,6 +80,7 @@ Copy the skill directories into your Codex skill home and adapt the automation t
 
 - `skills/same-model-council`
 - `skills/autoresearch-playbook`
+- `skills/slop-killer`
 - `automations/production-gate/automation.toml`
 
 For repo-level Git gating, copy or adapt:
